@@ -6,9 +6,12 @@ use cli::Cli;
 use cli::Command;
 
 fn main() {
-    let args = Cli::parse();
+    let cli = Cli::parse();
 
-    match args.command {
-        Command::Sync => commands::sync::run(),
+    match cli.command {
+        Command::Sfile { source, dest } => commands::sfile::run(source, dest),
+        Command::Sfolder { source, dest } => commands::sfolder::run(source, dest),
+        Command::Mfile { source, dest } => commands::mfile::run(source, dest),
+        Command::Mfolder { source, dest } => commands::mfolder::run(source, dest),
     }
 }
